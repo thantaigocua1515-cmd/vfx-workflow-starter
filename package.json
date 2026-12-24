@@ -1,0 +1,16 @@
+{
+  "name": "vfx-workflow-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Eteru VFX production workflow and lifecycle starter for Three.js games",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate-registry.mjs",
+    "gate": "node scripts/validate-registry.mjs --release"
+  },
+  "license": "UNLICENSED"
+}
