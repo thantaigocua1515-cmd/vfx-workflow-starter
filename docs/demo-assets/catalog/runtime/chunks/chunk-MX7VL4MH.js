@@ -1,0 +1,2 @@
+/*! Eteru-ThreeJS-VFX v2026.12.12 by SunneV | SPDX-License-Identifier: Apache-2.0 | Generated from 6af30f2c5433464b511f92b1e987928dd4b7fa85 | See demo-assets/licenses/NOTICE.txt and eteru-LICENSE.txt. */
+var e={pyre:[[0,.392],[.126,.463],[.29,.49],[.531,.469]],ritual:[[0,.516],[.185,.553],[.387,.505],[.627,.373]],mythos:[[0,.435],[.155,.485],[.338,.517],[.579,.421]]},o=t=>e[t]||e.mythos;function s(t){return t>=50&&t<=59?[.365+.017*(t-50),.21]:null}var c=.23,l=.55;export{o as a,s as b,c,l as d};

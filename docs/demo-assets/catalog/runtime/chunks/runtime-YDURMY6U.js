@@ -1,0 +1,2 @@
+/*! Eteru-ThreeJS-VFX v2026.12.12 by SunneV | SPDX-License-Identifier: Apache-2.0 | Generated from 6af30f2c5433464b511f92b1e987928dd4b7fa85 | See demo-assets/licenses/NOTICE.txt and eteru-LICENSE.txt. */
+import{a as m}from"./chunk-6NVGV2S2.js";import{a as i}from"./chunk-J43MLQ6V.js";import"./chunk-EBVVJZJG.js";import"./chunk-WCF6RCN4.js";import{g as e,h as o}from"./chunk-K76UQU77.js";import"./chunk-RRLCB7T7.js";function r(t,a){return m(t,a,{fallback:i})}var k=o({key:"biome",kinds:[e({kind:"biome",render:r,camera:{rig:"growth"}})]});export{k as default};

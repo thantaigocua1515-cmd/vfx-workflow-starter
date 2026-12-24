@@ -1,0 +1,2 @@
+/*! Eteru-ThreeJS-VFX v2026.12.12 by SunneV | SPDX-License-Identifier: Apache-2.0 | Generated from 6af30f2c5433464b511f92b1e987928dd4b7fa85 | See demo-assets/licenses/NOTICE.txt and eteru-LICENSE.txt. */
+import{a as r}from"./chunk-VQMTIHEC.js";import"./chunk-2YMK3GJC.js";import"./chunk-EBVVJZJG.js";import"./chunk-WCF6RCN4.js";import{g as e,h as i}from"./chunk-K76UQU77.js";import"./chunk-RRLCB7T7.js";var m=i({key:"frontier",kinds:[e({kind:"frontier",render:r,camera:{rig:"force"}})]});export{m as default};

@@ -20,6 +20,12 @@ Chốt palette, độ sáng, điểm nhìn camera và mức FPS thiết bị đ�
 - So sánh ở góc chính, góc ngang và khi quay quanh. Chọn đúng silhouette và nhịp, chỉnh màu và độ sáng tránh cháy bloom.
 - Ưu tiên export 3D thực thay ảnh nền. Nếu chỉ cần hình tĩnh, icon hoặc vignette 2D, export PNG/sheet riêng.
 
+### Kho đầy đủ trên GitHub Pages
+
+Trong [VFX Lab](https://thantaigocua1515-cmd.github.io/vfx-workflow-starter/), có toàn bộ 4.925 ID/biến thể thực từ Eteru v2026.12.12, không gộp các biến thể theo family. Tìm theo ID, tên, kind/type, nguyên tố hoặc bảng màu, dùng bộ lọc/phân trang, chọn viewport 3D và chất lượng. Tải JSON gốc hoặc module .mjs độc lập từ exporter Eteru chính thức ngay trong browser. Thuật toán dựng renderer family dùng chung, không tạo trước 4.925 module riêng biệt.
+
+Khi chọn một ứng viên, đưa đúng ID, tag, seed/palette và file export vào phiếu brief; chỉ tạo mục draft trong asset registry cho những effect cần ship. Catalog toàn bộ là thư viện sáng tác, không phải manifest các asset đã QA. Dùng local MCP tại upstream nếu cần bản .mjs nhỏ hơn theo renderer kind; không copy toàn bộ runtime/catalog vào APK game. Xem [workflow catalog](CATALOG-WORKFLOW.md).
+
 Gate B: có 1 ứng viên với screenshot tham chiếu, ghi nhận giới hạn khi camera quay.
 
 ## 3 · Authoring: Studio hoặc MCP cục bộ

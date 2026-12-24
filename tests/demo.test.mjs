@@ -13,8 +13,9 @@ test('Pages entry contains only local runtime asset links',()=>{
  }
  assert(existsSync(new URL('.nojekyll',root)));
  const js=readFileSync(new URL('lab.js',assets),'utf8');
- assert(!/\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/.test(js));
- assert(js.includes('OrbitControls')&&js.includes('createEffect')&&js.includes('setLOD')&&js.includes('dispose'));
+ assert(!/\b(?:XMLHttpRequest|WebSocket)\s*\(/.test(js));
+ assert(js.includes('fetch(localUrl(path))')&&js.includes('catalogBase.origin'));
+ assert(js.includes('OrbitControls')&&js.includes('instantiate(')&&js.includes('setLOD')&&js.includes('dispose'));
 });
 test('Pinned public export and vendor file SHA256 match provenance',()=>{
  const m=JSON.parse(readFileSync(new URL('manifest.json',assets),'utf8'));

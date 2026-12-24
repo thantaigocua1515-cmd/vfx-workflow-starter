@@ -7,3 +7,7 @@
 - Trạng thái demo: minh họa chưa có export, artifacts phải rỗng, không claim test. draft: đang sản xuất. verified: có file, target Three chính xác, tất cả check đã được QA xác nhận. Release gate chỉ nhận verified.
 - Manifest mẫu hiện không có export. Có thể copy entry làm draft; đổi ID/version, upstream và scope thật.
 - Chỉ thêm asset tự sở hữu hoặc đã được phép dùng; đọc [THIRD_PARTY.md](https://github.com/SunneV/Eteru-ThreeJS-VFX/blob/v2026.12.12/THIRD_PARTY.md). Giữ notice header khi bundling/minify, thêm danh sách thông báo license trong game/APK. Code Apache-2.0 không cấp phép cho nội dung khác do người dùng nhập.
+
+## Catalog đầy đủ không phải release registry
+
+Chọn trong [VFX Lab](https://thantaigocua1515-cmd.github.io/vfx-workflow-starter/) với đúng ID và phiên bản. Danh mục chứa 4.925 preset nguồn; chỉ thêm bản xuất thực sự dùng vào assets/exports và registry với status draft. Khi cần module nhỏ theo kind, dùng MCP local. Không sao chép toàn bộ kho và template vào game/APK. Registry gate vẫn đòi hồ sơ QA từng hiệu ứng.

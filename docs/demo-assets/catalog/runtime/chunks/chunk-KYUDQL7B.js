@@ -1,0 +1,2 @@
+/*! Eteru-ThreeJS-VFX v2026.12.12 by SunneV | SPDX-License-Identifier: Apache-2.0 | Generated from 6af30f2c5433464b511f92b1e987928dd4b7fa85 | See demo-assets/licenses/NOTICE.txt and eteru-LICENSE.txt. */
+var s="__ETERU_THREEJS_VFX_USER_PRESET_853AE3__";function t(n,i){let r=JSON.stringify(s),o=n.indexOf(r);if(o===-1||n.indexOf(r,o+1)!==-1)throw Error("Invalid effect template");let e=JSON.stringify(i);return n.slice(0,o)+JSON.stringify(e)+n.slice(o+r.length)}export{s as a,t as b};

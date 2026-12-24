@@ -10,7 +10,7 @@ Từ mô tả chiêu thức, chọn hoặc chỉnh hiệu ứng 3D trong [VFX St
 
 ## Demo Live WebGL 2
 
-[Mở VFX Lab trên GitHub Pages](https://thantaigocua1515-cmd.github.io/vfx-workflow-starter/) (khi Pages đã xuất bản). Hai preset Eteru nguyên bản #4721 và #4773 được export qua MCP local, điều khiển timeline, camera orbit, ba mức chất lượng và số liệu render trực tiếp. Mã web tĩnh nằm tại [docs/index.html](docs/index.html). [Provenance và giấy phép](docs/demo-assets/PROVENANCE.md). Đây là demo riêng; không phải build game hoặc chứng nhận FPS thiết bị.
+[Mở VFX Lab trên GitHub Pages](https://thantaigocua1515-cmd.github.io/vfx-workflow-starter/) (khi Pages đã xuất bản). Toàn bộ **4.925 preset Eteru nguyên bản** của tag 2026.12.12 có thể tìm kiếm, lọc, xem 3D qua runtime dùng chung và tải JSON/.mjs từ exporter chính thức. Hai module xuất tối giản #4721 và #4773 trước đó vẫn được giữ. Viewport rộng, orbit, timeline, quality và thống kê trực tiếp. Mỗi preset cần QA trước khi xuất game; không mang cả catalog vào APK. Mã web tĩnh nằm tại [docs/index.html](docs/index.html). [Hướng dẫn catalog](docs/CATALOG-WORKFLOW.md) · [Provenance và giấy phép](docs/demo-assets/PROVENANCE.md). Đây là demo riêng; không phải build game hoặc chứng nhận FPS thiết bị.
 
 ## Bắt đầu
 
