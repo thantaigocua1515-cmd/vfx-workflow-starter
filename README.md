@@ -8,6 +8,10 @@ Từ mô tả chiêu thức, chọn hoặc chỉnh hiệu ứng 3D trong [VFX St
 
 **Trạng thái bộ starter:** có tài liệu, template manifest, adapter vòng đời, kiểm thử bằng fixture giả lập và CI. Chưa đính kèm file Eteru export thật; chưa nhúng vào Tiên Kiếm Đấu Pháp, chưa có phép đo GPU/điện thoại. Không phải game hoàn chỉnh hoặc runtime thay thế. Không có thay đổi nào vào repo game.
 
+## Demo Live WebGL 2
+
+[Mở VFX Lab trên GitHub Pages](https://thantaigocua1515-cmd.github.io/vfx-workflow-starter/) (khi Pages đã xuất bản). Hai preset Eteru nguyên bản #4721 và #4773 được export qua MCP local, điều khiển timeline, camera orbit, ba mức chất lượng và số liệu render trực tiếp. Mã web tĩnh nằm tại [docs/index.html](docs/index.html). [Provenance và giấy phép](docs/demo-assets/PROVENANCE.md). Đây là demo riêng; không phải build game hoặc chứng nhận FPS thiết bị.
+
 ## Bắt đầu
 
 Yêu cầu Node.js 24.24.0 ([LTS](https://nodejs.org/en/blog/release/v24.24.0), bản CI ghim trong .node-version). Không có npm package runtime phụ thuộc trong starter; Three.js thuộc game đích.

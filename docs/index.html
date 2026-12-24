@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09121e">
+  <meta name="description" content="Phòng thử hiệu ứng 3D thật được xuất bằng Eteru Three.js VFX.">
+  <title>VFX Lab · Live 3D</title>
+  <link rel="stylesheet" href="./demo-assets/lab.css">
+  <script type="importmap">{"imports":{"three":"./demo-assets/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>VFX LAB</strong><small>REALTIME · 01</small></div></div>
+    <div class="header-chips"><span class="chip live"><b></b> Live WebGL 2</span><span class="chip version">ETERU · 2026.12.12</span></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow"><span></span> GAME EFFECTS · PROTOTYPE</p><h1 id="title">Phòng thử <em>hiệu ứng 3D</em></h1><p>Hai preset Eteru xuất thật, chạy trực tiếp bằng Three.js trong trình duyệt. Xoay góc nhìn, thử chất lượng và điều khiển từng nhịp hiệu ứng.</p></div>
+      <div class="intro-note"><span>01 / 02</span><strong>THỰC CHIẾN</strong><small>Không video · không iframe · không API render</small></div>
+    </section>
+    <div class="workspace">
+      <aside class="panel library" aria-label="Chọn hiệu ứng">
+        <div class="panel-title"><span>01</span><h2>THƯ VIỆN</h2><small>2 PRESETS</small></div>
+        <button class="preset selected" type="button" data-effect="cleaver" aria-pressed="true"><span class="preset-symbol violet" aria-hidden="true">╱</span><span class="preset-copy"><small>ARCANE · #4721</small><strong>Firmament<br class="desktop-br"> Cleaver</strong><span>Vết rạn không gian</span></span><i aria-hidden="true">›</i></button>
+        <button class="preset" type="button" data-effect="cinder" aria-pressed="false"><span class="preset-symbol amber" aria-hidden="true">◉</span><span class="preset-copy"><small>FIRE · #4773</small><strong>Cinder Sphere</strong><span>Quả cầu hỏa năng</span></span><i aria-hidden="true">›</i></button>
+        <div class="library-note"><strong>MODULE NGUYÊN BẢN</strong><p>Preset được xuất qua Eteru MCP cục bộ; đây không phải ảnh hoặc sprite sheet giả 3D.</p><a href="https://github.com/SunneV/Eteru-ThreeJS-VFX/tree/v2026.12.12" target="_blank" rel="noopener noreferrer">Xem nguồn upstream ↗</a></div>
+      </aside>
+      <section class="panel stage-panel" aria-label="Trình xem 3D">
+        <div class="stage-head"><div class="panel-title"><span>02</span><h2>VIEWPORT</h2></div><span id="stageStatus" class="state-pill" role="status" aria-live="polite">ĐANG TẢI</span></div>
+        <div id="viewport" class="viewport" data-state="loading">
+          <canvas id="canvas" aria-label="Hiệu ứng 3D tương tác. Kéo để xoay camera, cuộn hoặc chụm hai ngón tay để zoom."></canvas>
+          <div class="stage-overlay" aria-hidden="true"><span id="stageLabel">#4721 / ARCANE</span><span>VIEWPORT · PERSPECTIVE</span></div>
+          <button id="resetCamera" class="camera-button" type="button" aria-label="Đặt lại góc máy">↺ <span>Góc máy</span></button>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"><div class="loader"></div><strong id="feedbackTitle">Đang tải renderer 3D</strong><p id="feedbackText">Lần mở đầu có thể mất vài giây.</p></div>
+          <div class="viewport-hint"><span>↔</span> Kéo xoay · Cuộn / chụm để zoom</div>
+        </div>
+        <div class="transport">
+          <div class="timeline-top"><div><span class="muted-label">TIMELINE</span><strong id="cueLabel">—</strong></div><span id="timeReadout" class="time">0.00 / 0.00 s</span></div>
+          <label class="sr-only" for="timeline">Vị trí thời gian hiệu ứng</label><input id="timeline" type="range" min="0" max="1000" step="1" value="0" disabled>
+          <div id="phaseTrack" class="phase-track" aria-hidden="true"></div>
+          <div class="transport-buttons"><button id="playPause" class="primary" type="button" disabled>▶ Phát</button><button id="replay" class="secondary" type="button" disabled>↺ Phát lại</button><label class="loop"><input id="loop" type="checkbox" checked><span>Lặp liên tục</span></label><span class="key-hint">SPACE · PLAY / PAUSE</span></div>
+        </div>
+      </section>
+      <aside class="panel inspector" aria-label="Thông tin và cài đặt">
+        <div class="panel-title"><span>03</span><h2>THÔNG SỐ</h2><small>LIVE</small></div>
+        <section class="effect-info"><p id="element" class="eyebrow">ARCANE</p><h2 id="effectName">Firmament Cleaver</h2><p id="effectDesc">Một nhát chém mở vết rạn giữa không gian.</p><div class="color-swatches" id="swatches"></div></section>
+        <section class="quality"><div class="label-row"><h3>Chất lượng</h3><span id="lodTag">LOD 1</span></div><div class="segments" role="group" aria-label="Chất lượng hiệu ứng"><button type="button" data-quality="low" aria-pressed="false">Thấp</button><button type="button" data-quality="medium" aria-pressed="true" class="active">Vừa</button><button type="button" data-quality="high" aria-pressed="false">Cao</button></div><p>Giảm mật độ hạt và độ phân giải render trên máy yếu; không thay đổi thời gian hiệu ứng.</p></section>
+        <section class="performance"><h3>Render stats <span class="dot"></span></h3><div class="stats-grid"><div><span>FPS PREVIEW</span><strong id="fps">—</strong></div><div><span>DRAW CALLS</span><strong id="calls">—</strong></div><div><span>TRIANGLES</span><strong id="triangles">—</strong></div><div><span>RENDER PX</span><strong id="pixels">—</strong></div></div><p>Số đo tức thời trên thiết bị hiện tại, không phải benchmark FPS của game.</p></section>
+        <a id="presetLink" class="outlink" href="https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=4721" target="_blank" rel="noopener noreferrer">Preset Eteru gốc ↗</a>
+      </aside>
+    </div>
+    <section class="pipeline" aria-label="Quy trình"><div class="pipeline-head"><span class="eyebrow">WORKFLOW</span><strong>Từ preset đến game</strong></div><div class="step"><span>01</span><strong>Author</strong><small>Chọn preset · chỉnh lớp</small></div><span class="arrow">›</span><div class="step"><span>02</span><strong>Export</strong><small>.mjs · JSON · license</small></div><span class="arrow">›</span><div class="step"><span>03</span><strong>Integrate</strong><small>Group · update · dispose</small></div><span class="arrow">›</span><div class="step"><span>04</span><strong>Validate</strong><small>LOD · thiết bị · performance</small></div></section>
+    <footer><div>VFX LAB · <span>Standalone demo, Three.js 0.187.0</span></div><div><a href="./demo-assets/PROVENANCE.md">Nguồn & bản quyền</a><a href="./demo-assets/licenses/NOTICE.txt">NOTICE</a><a href="./demo-assets/licenses/eteru-LICENSE.txt">Apache-2.0</a></div></footer>
+  </main>
+  <noscript><p class="noscript">Cần bật JavaScript để chạy hiệu ứng 3D.</p></noscript>
+  <script type="module" src="./demo-assets/lab.js"></script>
+</body></html>

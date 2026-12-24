@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "upstream": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+  "tag": "v2026.12.12",
+  "commit": "6af30f2c5433464b511f92b1e987928dd4b7fa85",
+  "threeVersion": "0.187.0",
+  "files": [
+    {
+      "path": "effects/firmament-cleaver.mjs",
+      "id": 4721,
+      "sha256": "00ccb09f0d9ad707ed173e195622e646e04449264ed6eac5b31041fb54199647"
+    },
+    {
+      "path": "effects/cinder-sphere.mjs",
+      "id": 4773,
+      "sha256": "0ab3f19f812211466aa507e22e5d50a373d1b2cea1503ae3d73d3d560db14d06"
+    },
+    {
+      "path": "vendor/three.core.min.js",
+      "sha256": "04750c60541ce68acf84ea72bdaea4b2dc7696b0501d36faeaa9d1d0cc63ba78"
+    },
+    {
+      "path": "vendor/three.module.min.js",
+      "sha256": "a86be4dec74bcfdbb2209485f58a58173ba9f9cdc95744d5091389493a3921a5"
+    },
+    {
+      "path": "vendor/OrbitControls.js",
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c"
+    }
+  ]
+}
