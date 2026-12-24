@@ -119,7 +119,7 @@ function updateHeader(r){
   const sw=$('swatches');sw.replaceChildren();
   for(const col of r.palette??[]){if(/^#[\da-f]{6}$/i.test(col)){const s=document.createElement('i');s.style.backgroundColor=col;sw.append(s);}}
   const link=$('standaloneLink'),featured=FEATURED[r.id];
-  link.hidden=!featured;if(featured)link.href=featured.standalone;
+  link.hidden=!featured;if(featured)link.href=new URL(featured.standalone,import.meta.url).href;
 }
 function selectedButtons(){
   for(const b of document.querySelectorAll('[data-feature-id],[data-preset-id]')){

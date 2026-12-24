@@ -35,3 +35,16 @@ test('Demo JavaScript and original exported modules pass syntax check (not GPU t
    assert.equal(check.status,0,check.stderr);
  }
 });
+
+test('Featured standalone downloads resolve against the JS module under the Pages subpath',()=>{
+ const js=readFileSync(new URL('lab.js',assets),'utf8');
+ assert.match(js,/link\.href\s*=\s*new URL\(featured\.standalone,\s*import\.meta\.url\)\.href/);
+ const links=[...js.matchAll(/standalone:'(\.\/effects\/[^']+\.mjs)'/g)].map(m=>m[1]);
+ assert.deepEqual(links,['./effects/firmament-cleaver.mjs','./effects/cinder-sphere.mjs']);
+ const moduleUrl='https://example.invalid/vfx-workflow-starter/demo-assets/lab.js';
+ for(const path of links){
+   const resolved=new URL(path,moduleUrl);
+   assert.equal(resolved.pathname,'/vfx-workflow-starter/demo-assets/'+path.slice(2));
+   assert(existsSync(new URL(path,new URL('lab.js',assets))),path);
+ }
+});
